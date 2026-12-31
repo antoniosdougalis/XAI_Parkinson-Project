@@ -2,7 +2,8 @@
 """
 Created on Thu Feb 12 16:38:59 2026
 
-@author: Antonios
+@author: Antonios Dougalis, Feb 2026, Kozani, Greece
+antoniosdougalis(at)gmail.com
 """
 
 import numpy as np
