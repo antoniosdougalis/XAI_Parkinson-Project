@@ -1,3 +1,7 @@
+'''
+Created by Antonios Dougalis, Feb 2026 Kozani, Greece
+antoniosdougalis(at)gmail.com
+'''
 # import general libraries for all functions
 
 import numpy as np
@@ -5,7 +9,6 @@ import scipy
 import matplotlib.pyplot as plt
 import sys
 
-# ch_names = ['Fp1', 'Fp2', 'F7', 'F3', 'Fz', 'F4', 'F8', 'T3', 'C3', 'Cz', 'C4', 'T4', 'T5', 'P3', 'Pz', 'P4', 'T6', 'O1', 'O2']
 ch_names = ['Fp1', 'AF3', 'F7', 'F3', 'FC1', 'FC5', 'T7', 'C3', 'CP1', 'CP5', 'P7', 'P3', 'Pz', 'PO3', 'O1', 'Oz', 'O2', 'PO4', 'P4',
  'P8', 'CP6', 'CP2', 'C4', 'T8', 'FC6', 'FC2', 'F4', 'F8', 'AF4', 'Fp2', 'Fz', 'Cz']
 
@@ -1753,129 +1756,3 @@ def compute_FreqSlide_HarmonicRatioLock(amp_freqSlide):
             perTime_harmLock[freqi, ep, :] = np.round( 100*np.nansum(mask, axis=1) / ( num_timeSteps-1), 1) # percentage in epoch where 2: 1 alpha to theta ratio persists
 
     return ratioHarm, harmLock_count, harmLock_dur, perTime_harmLock 
-
-    
-#%% post process the Featured Data
-
-# import torch
-       
-# def feat_post_process(MI, out_psd, ap_params, peak_params, r_squared, diag_outCon_array, plv, pli, entropy, mutualInfo, epoched_EEG ):
-    
-#     # # 1: reshape to epochs X channels (from chans x epochs) 
-#     modInd  = np.transpose(MI, (1,0)).copy()
-       
-#     # 2: get the statistical moments of the Welcxh poweer spectra
-#     psd_mean = np.mean(out_psd, axis=-1)        
-#     psd_std = np.std(out_psd, axis=-1)          
-#     psd_skewness = skew(out_psd, axis=-1)      
-#     psd_kurt = kurtosis(out_psd, axis=-1, fisher=False)  
-#     psd_rms = np.sqrt(np.mean(out_psd**2, axis=-1))  
-    
-#     # 3: exptract the aperiodic parameters
-#     ap_exp             = ap_params[:,:,1].copy() # exponent of aperiodic
-#     ap_off             = ap_params[:,:,0].copy() # offeset  of aperiodic
-    
-#     # # 4: extract the periodic parameters
-#     f1_peak_CF = peak_params[:, :, 0, 0 ].copy() # first periodic peak Central frequency
-#     f1_peak_BP = peak_params[:, :, 0, 1 ].copy() # first periodic peak Band peak power
-#     f1_peak_BW = peak_params[:, :, 0, 2 ].copy() # first periodic peak Band peak width 
-    
-#     # # correct for the nan missing values
-#     f1_peak_CF[np.isnan(f1_peak_CF)] = 0  
-#     f1_peak_BP[np.isnan(f1_peak_BP)] = 0   
-#     f1_peak_BW[np.isnan(f1_peak_BW)] = 0  
-    
-#     # # 5: extract connectivity data required
-    
-#     # # add the transpose because the conncetnvity matrixes are only for the lower traingle (otherwise this will cause nan values LATER IN THE ZSCORE)
-#     for ci in range(diag_outCon_array.shape[0]):
-#         for epi in range(diag_outCon_array.shape[1]):
-#             for fi in range(diag_outCon_array.shape[-1]):
-#                 diag_outCon_array[ci,epi,:,:,fi] = diag_outCon_array[ci,epi,:,:,fi] + diag_outCon_array[ci,epi,:,:,fi].T
-        
-#     conn_out = np.nanmean(diag_outCon_array, axis = 2).copy() # take the mean of the first channel dimension: 
-    
-#     # # now pick up any band that you think is more important
-#     delta_plv, theta_plv, alpha_plv, beta_plv, gamma_plv = conn_out[0, :, :, 0], conn_out[0, :, :, 1], conn_out[0, :, :, 2], conn_out[0, :, :, 3], conn_out[0, :, :, 4]
-    
-#     # 6 my plv and pli: 
-#     my_plv, my_pli = [ np.zeros( (plv.shape[1], plv.shape[-1], plv.shape[0]) ) for _ in range(2) ]
-    
-#     for fi in range(plv.shape[0]):
-#         for epi in range(plv.shape[1]):
-#             my_plv[epi,:, fi], my_pli[epi,:, fi] = np.nanmean(plv[fi,epi,:,:], axis =-1), np.nanmean(pli[fi,epi,:,:], axis =-1) 
-     
-#     my_delta_plv, my_theta_plv, my_alpha_plv, my_beta_plv, my_gamma_plv = my_plv[:, :, 0], my_plv[:, :, 1], my_plv[:, :, 2], my_plv[:, :, 3], my_plv[:, :, 4]
-    
-#     # 7: modify Mut Info accordingly
-#     mutInfo = np.nanmean(mutualInfo.copy(), axis = -1) # take the mean of electrode j, make it 2D
-    
-#     print('all data transformed')
-    
-#     # %% Combine all the data that can exist for the deep Learning
-    
-#     arrays = [modInd, 
-#               psd_mean, psd_std, psd_skewness, psd_kurt, psd_rms,
-#               ap_exp, ap_off, r_squared, f1_peak_CF, f1_peak_BP, f1_peak_BW,
-#               delta_plv, theta_plv, alpha_plv, beta_plv, gamma_plv, 
-#               my_delta_plv, my_theta_plv, my_alpha_plv, my_beta_plv, my_gamma_plv, 
-#               entropy, mutInfo]
-    
-#     array_names = ["modInd", 
-#                    "psd_mean", "psd_std", "psd_skewness", "psd_kurt", "psd_rms",
-#                    "ap_exp", "ap_off", "r_squared", "f1_peak_CF", "f1_peak_BP", "f1_peak_BW",
-#                    "delta_plv", "theta_plv", "alpha_plv", "beta_plv", "gamma_plv", 
-#                    "my_delta_plv", "my_theta_plv", "my_alpha_plv", "my_beta_plv", "my_gamma_plv", 
-#                    "entropy", "mutInfo"]
-    
-#     # test is inf or nan values are present in the features data!!
-#     nanDict = {}
-#     infDict = {}
-    
-#     for a, name in zip(arrays, array_names):
-#         trial0 = np.sum(np.isnan(a))
-#         trial1 = np.sum(np.isinf(a))
-#         nanDict[name] = trial0 
-#         infDict[name] = trial1 
-        
-#         if trial0 >0 or trial1>0 :
-#             print('some inf or nan values are present in the feature data')
-        
-#         else:
-#             print('feature data are clean and ready for deep learing classification')
-    
-#     # Expand each array along a new 3rd dimension (axis=2)
-#     arrays_expanded = [a[:, :, np.newaxis] for a in arrays]
-        
-#     # Concatenate along the 3rd axis
-#     CombData_Out = np.concatenate(arrays_expanded.copy(), axis=2)
-#     CombData_Out.shape
-    
-#     # zscore the numpy data
-#     temp_Data = zscore(CombData_Out)
-    
-#     # again zero the NaN values introduced by zscore of NaNs
-#     temp_Data[np.isnan(temp_Data)]=0
-    
-#     # transfomr the data into a tensor
-#     CombData = torch.from_numpy( temp_Data ).float()
-    
-    
-#     # CHECK THAT VARIANCE IS ONE AFTER XZSCORE FOR EVERY FEATURE
-#     featDict = {}
-#     for feati, name in zip( range(CombData.shape[-1]),array_names ):
-#         trial = torch.var(CombData[:, :, feati])
-#         featDict[name] = trial
-    
-#     nan_score = torch.sum(torch.isnan(CombData))
-    
-#     # Final downsample, zscore and pack in tensor epoched_EEG
-#     epoched_EEG = epoched_EEG[:,:, ::2]
-#     epoched_EEG = zscore(epoched_EEG, axis = -1)
-#     epoched_EEG = torch.from_numpy( epoched_EEG.copy() ).float()
-        
-#     print(f'EEG feature data: the zscored tensor of dims {CombData.shape} has {nan_score} nan values')    
-#     print(f'featured data {CombData.shape} are a zcored tensor {type(CombData)}:\ n epoched data {epoched_EEG.shape} are a zscored tensor {type(epoched_EEG)} \n All data ready for deep learning procedures')
-
-#     return epoched_EEG, CombData, array_names, nan_score
-
