@@ -7,14 +7,14 @@ Biomarkers in Parkinson's Disease
 
 The files used to perform the Deep Learning Classification on the EEG extracted features are freely available for public use:
 
-1. jpersMed_myReducedWeights_Transformer.py
+1. TransformerModel_Util.py
 -Multi-Head Attention-Transformer Architecture for EEG Feature classification 
 
-2. projParkin_Subj_DL_PARTICIPANT_ChanANDFeat_ImportanceTest.py
+2. LOSO_DL_Routine.py
 -Main Script for the implementation of the Transformer Deep Learning classification on EEG Features using a Leave-One-Subject-Out (LOSO) procedure. 
 The Script includes the main analytic calculations & visualisation of the classification procedure implemented in the manuscript.
 
-3. projParkin_import_AND_processData.py
+3. DataImport_AND_PreProcessData_Routine.py
 -Main script that imports raw data and performs the Preprocessing pipeline implemented for this manuscript. Following this procedure the data are subjected to Analysis for feature extraction
 Script executes
 a. Data importation
@@ -23,7 +23,7 @@ c. Data Filtering
 d. Implementation of Independent Component Analysis for Artifact removal
 e. Data packing and saving for further analysis
 
-4. projParkin_PreProcANDFeatExtract_Util_v1.py
+4. PreProcessing_AND_FeatExtraction_Util.py
 -Main script with functions to perform several procedures of feature extactions from the data set, including
 a. time domain statsitics: compute_epoch_stats
 b. Welch PSD decomposition: compute_psd_welch
@@ -40,7 +40,7 @@ k. Compute Lempel-Ziv temporal complexity score: compute_Lempel_Ziv_Score
 l. Frequency Sliding procedure according to Cojen et al., 2014 J Neurosci: make_bandPass_filter, compute_FreqSliding, compute_masked_regions
 m. Harmonic Lock of Frequency Sliding: compute_FreqSlide_HarmonicRatioLock
 
-5. jpersMed_EI_Analysis_Util_v1.py
+5. EI_Analysis_Util.py
 -Script with additional functions for computation of
 a. Detrended Fluctuation Analysis (DFA)
 b. functional Excitation-Inhibition (fEI) using the method of Bruining et al., 2020 Sci.Rep
