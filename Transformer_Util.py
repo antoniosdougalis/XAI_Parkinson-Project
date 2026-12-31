@@ -3,7 +3,7 @@
 '''
 #%% Multi head Attention Transformer for EEG Feature Classifiecation
 
-written by Antonios Dougalis, Feb 2026, Kuopio Finland
+written by Antonios Dougalis, Feb 2026, Kozani, Greece
 contact: antoniosdougalis (at) gmail.com
 
 '''
