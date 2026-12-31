@@ -37,7 +37,7 @@ h. Compute phase-based connectivity: compute_phase_timeSeries, compute_plv_pli, 
 i. PyBispectral PAC and PPC via Bicoherence Toolbox: compute_Bicoherence_PAC, compute_Bicoherence_PPC, compute_timeDelayEstimates
 j. compute Entropy and  mutual Information connectivity: compute_entropy, compute_mutInfo
 k. Compute Lempel-Ziv temporal complexity score: compute_Lempel_Ziv_Score
-l. Frequency Sliding procedure according to Cojen et al., 2014 J Neurosci: make_bandPass_filter, compute_FreqSliding, compute_masked_regions
+l. Frequency Sliding procedure according to Cohen et al., 2014 J Neurosci: make_bandPass_filter, compute_FreqSliding, compute_masked_regions
 m. Harmonic Lock of Frequency Sliding: compute_FreqSlide_HarmonicRatioLock
 
 5. EI_Analysis_Util.py
