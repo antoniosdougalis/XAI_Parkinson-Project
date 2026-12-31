@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-written by Antonios Dougalis, Feb 2026, Kuopio Finland
+written by Antonios Dougalis, Feb 2026, Kozani, Greece
 contact: antoniosdougalis (at) gmail.com
 
 """
