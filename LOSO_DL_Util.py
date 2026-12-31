@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-Created on Sun Nov 16 21:09:31 2025
-@author: Antonios
+written by Antonios Dougalis, Feb 2026, Kozani, Greece
+contact: antoniosdougalis (at) gmail.com
 """
 
 import numpy as np
