@@ -5,6 +5,8 @@ A Python-based Pre-Processing and Deep-Learning pipeline of scripts for the subm
 Antonios. G. Dougalis. 2026, Beyond Classification Accuracy: A Physiologically Informed Framework for Interpretable EEG 
 Biomarkers in Parkinson's Disease
 
+The manuscript is freely available here https://www.mdpi.com/2076-3425/17/1/55 
+
 The files used to perform the Deep Learning Classification on the EEG extracted features are freely available for public use:
 
 1. TransformerModel_Util.py
